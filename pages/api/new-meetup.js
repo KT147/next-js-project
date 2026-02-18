@@ -5,12 +5,11 @@ export default async function handler(req, res) {
     return;
   }
   const data = req.body;
-  const { title, image, address, description } = data;
 
-  if (!title || !image || !address || !description) {
-    res.status(422).json({ message: "Invalid input" });
-    return;
-  }
+  // if (!title || !image || !address || !description) {
+  //   res.status(422).json({ message: "Invalid input" });
+  //   return;
+  // }
 
   let client;
 
@@ -24,12 +23,7 @@ export default async function handler(req, res) {
 
   const db = client.db();
   const meetupsCollection = db.collection("meetups");
-  const result = await meetupsCollection.insertOne({
-    title,
-    image,
-    address,
-    description,
-  });
+  const result = await meetupsCollection.insertOne(data);
 
   console.log(result);
 
